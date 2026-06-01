@@ -2,7 +2,13 @@
 
 React + Vite + qiankun 子应用模板，用来创建可独立开发、也可被主应用加载的企业后台子应用。
 
-默认适配主应用模板：`qiankun-vite-shell-template`
+默认适配主应用模板：<https://github.com/Sophran-fbj/qiankun-vite-shell-template>
+
+## 兼容性说明
+
+本模板依赖 `vite-plugin-qiankun` 暴露 qiankun 生命周期。该插件长期未维护，因此模板采用保守锁定策略，优先保证当前依赖版本下的可运行和可复现。当前验证口径：`React 19 / Vite 7 / qiankun 2.x / vite-plugin-qiankun 1.x`。
+
+升级 Vite 大版本前，请重新验证：独立 `dev`、独立 `build + preview`、主应用加载子应用 `preview`、生产部署后的资源路径和路由刷新。
 
 子应用内置：
 
@@ -17,7 +23,7 @@ React + Vite + qiankun 子应用模板，用来创建可独立开发、也可被
 ## 创建项目
 
 ```bash
-gh repo create my-orders-admin --template <your-name>/qiankun-vite-subapp-template --public
+gh repo create my-orders-admin --template Sophran-fbj/qiankun-vite-subapp-template --public
 cd my-orders-admin
 pnpm install
 cp .env.example .env.local

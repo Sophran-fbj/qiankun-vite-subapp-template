@@ -43,15 +43,19 @@
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@vitejs/plugin-react": "^5.2.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.5",
     "typescript": "^6.0.2",
-    "vite": "^8.0.12",
+    "vite": "^7.1.0",
     "vite-plugin-qiankun": "^1.0.15"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx,json}": ["biome check --write --no-errors-on-unmatched"],
-    "*.{css,md}": ["biome format --write --no-errors-on-unmatched"]
+    "*.{ts,tsx,js,jsx,json}": [
+      "biome check --write --no-errors-on-unmatched"
+    ],
+    "*.{css,md}": [
+      "biome format --write --no-errors-on-unmatched"
+    ]
   }
 }
