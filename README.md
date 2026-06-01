@@ -44,6 +44,24 @@ VITE_BYPASS_AUTH=true
 - `VITE_APP_BASENAME` 等于主应用 registry 里的 `activeRule`
 - `VITE_PUBLIC_BASE` 在 preview/prod 必须是子应用部署后的绝对 URL，并保留尾部 `/`
 
+## 运行模式与登录态
+
+子应用有两套并存的登录逻辑，由「是否被 qiankun 加载」自动切换，**使用者不需要手动选择**，但要理解它们各自在什么时候生效：
+
+| 运行方式 | 判定条件 | 登录态来源 | 失败/未登录行为 |
+|---|---|---|---|
+| **被主应用加载** | `qiankunWindow.__POWERED_BY_QIANKUN__` 为真 | `subAppContext`（主应用通过 props 注入的 `getUser` / `getAccessToken` / `ensureToken`） | `ProtectedRoute` 调 `requestLogout()` 交还主应用，子应用**不自己跳登录页** |
+| **独立运行 + `VITE_BYPASS_AUTH=true`** | 未被 qiankun 加载，且开关为真 | 注入内置 `MOCK_USER` | 直接放行，方便单独开发/调试 UI |
+| **独立运行 + 未开 bypass** | 未被 qiankun 加载，且开关非真 | 无 | 跳 `/auth/login`，该页只提示「鉴权归主应用管」，**没有真正的登录表单** |
+
+要点：
+
+- **`VITE_BYPASS_AUTH` 只在独立运行时有意义**，被 qiankun 加载时这个开关会被忽略（始终走 `subAppContext`）。
+- 子应用在任何模式下都**不发起自己的 OIDC 流程**——登录、登出、续期都是主应用的职责。
+- 单独开发某个页面时把 `VITE_BYPASS_AUTH=true` 打开即可；要验证真实接入，则启动主应用、从主应用进入本子应用。
+- 实现位置：模式切换在 `src/features/auth/hooks/useInitAuth.ts` 和 `src/features/auth/components/ProtectedRoute.tsx`。
+
+
 ## 主应用 registry 示例
 
 ```ts
