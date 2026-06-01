@@ -99,7 +99,7 @@ function createHttp(config: HttpConfig) {
     const json: ApiResponse<T> = await response.json()
 
     if (json.code !== 0) {
-      // user-point 批量扣费 371007 等部分失败码在 2xx 响应里,必须读 code 判定
+      // 部分业务失败码会放在 2xx 响应体里(code !== 0),必须读 code 判定,不能只看 HTTP 状态
       if (!init?.silent) toast.error(json.msg)
       throw new BusinessError(json.code, json.msg, json.traceId)
     }
