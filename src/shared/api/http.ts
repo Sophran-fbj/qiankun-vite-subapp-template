@@ -118,5 +118,7 @@ function createHttp(config: HttpConfig) {
 }
 
 export const http = createHttp({
-  baseURL: import.meta.env.VITE_API_BASE,
+  // 调用方一般直接写 '/api/...' 绝对路径,baseURL 默认空串避免重复拼前缀;
+  // 本地若要直连别的 BFF(跳过 vite proxy),在 .env.local 设 VITE_API_BASE 覆盖
+  baseURL: import.meta.env.VITE_API_BASE || '',
 })

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
-import { qiankunWindow } from 'vite-plugin-qiankun/dist/helper'
 import type { CurrentUser } from '@/features/auth/types'
-import { getUserProfile } from '@/shared/auth/subAppContext'
+import { getUserProfile, isInShell } from '@/shared/auth/subAppContext'
 import { useAuthStore } from '@/shared/stores/authStore'
 
 const BYPASS_AUTH = import.meta.env.VITE_BYPASS_AUTH === 'true'
@@ -47,7 +46,8 @@ export function useInitAuth() {
     let cancelled = false
 
     async function init() {
-      if (qiankunWindow.__POWERED_BY_QIANKUN__) {
+      // 被 shell 接管:用主应用注入的 profile;真实项目可在此再请求 /users/me 覆盖业务角色
+      if (isInShell()) {
         const profile = await getUserProfile().catch(() => undefined)
         if (!cancelled && profile) setUser(profileToUser(profile))
         if (!cancelled && !profile) clear()

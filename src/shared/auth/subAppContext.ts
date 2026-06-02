@@ -14,9 +14,20 @@ type SubAppContext = {
 }
 
 const ctx: SubAppContext = {}
+let providedByShell = false
 
 export function setSubAppContext(next: SubAppContext) {
   Object.assign(ctx, next)
+  providedByShell = true
+}
+
+// 可靠判断当前是否被 shell 接管 — 不依赖 qiankun 插件的 helper,
+// 因为 helper 顶层求值的标志在 main 的真实 realm 里可能拿到 undefined。
+// 优先看 shell 是否已注入过 props;mount 之前(模块初始化阶段)按路径前缀兜底判断。
+export function isInShell() {
+  if (providedByShell) return true
+  if (typeof window === 'undefined') return false
+  return window.location.pathname.startsWith(import.meta.env.VITE_APP_BASENAME || '/orders')
 }
 
 export async function getAccessToken() {

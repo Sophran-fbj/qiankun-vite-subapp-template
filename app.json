@@ -1,0 +1,7 @@
+{
+  "title": "Orders Admin",
+  "description": "Example order operations workspace",
+  "icon": "ShoppingCart",
+  "category": "Business",
+  "order": 10
+}

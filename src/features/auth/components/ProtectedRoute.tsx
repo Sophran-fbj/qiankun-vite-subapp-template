@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
-import { qiankunWindow } from 'vite-plugin-qiankun/dist/helper'
-import { requestLogout } from '@/shared/auth/subAppContext'
+import { isInShell, requestLogout } from '@/shared/auth/subAppContext'
 import { useAuthStore } from '@/shared/stores/authStore'
 
 type ProtectedRouteProps = {
@@ -22,7 +21,8 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }
 
   if (!user) {
-    if (qiankunWindow.__POWERED_BY_QIANKUN__) {
+    if (isInShell()) {
+      // 只有主应用能正确发起 OIDC 跳转,这里通知它接管,子应用不自己跳登录
       requestLogout()
       return null
     }

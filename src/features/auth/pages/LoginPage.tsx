@@ -1,12 +1,10 @@
 import { Building2, Info } from 'lucide-react'
-import { qiankunWindow } from 'vite-plugin-qiankun/dist/helper'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldDescription, FieldGroup } from '@/components/ui/field'
+import { isInShell } from '@/shared/auth/subAppContext'
 
 export function LoginPage() {
-  const inQiankun = qiankunWindow.__POWERED_BY_QIANKUN__
-  const basename = import.meta.env.VITE_APP_BASENAME || '/orders'
+  const inShell = isInShell()
 
   return (
     <div className="bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
@@ -26,7 +24,7 @@ export function LoginPage() {
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                   <div className="space-y-1">
                     <p>This sub app does not start its own OIDC flow.</p>
-                    {inQiankun ? (
+                    {inShell ? (
                       <p className="text-muted-foreground">Waiting for the shell to refresh the session.</p>
                     ) : (
                       <p className="text-muted-foreground">
@@ -37,13 +35,6 @@ export function LoginPage() {
                   </div>
                 </div>
               </Field>
-              {!inQiankun && (
-                <Field>
-                  <Button asChild>
-                    <a href={`http://localhost:3000${basename}`}>Open in shell</a>
-                  </Button>
-                </Field>
-              )}
             </FieldGroup>
           </CardContent>
         </Card>
