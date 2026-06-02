@@ -1,0 +1,58 @@
+# 统一所有文本文件行尾为 LF,避免 Windows / macOS / Linux 混用 CRLF 污染 diff
+* text=auto eol=lf
+
+# 源代码 - 显式标记为 LF
+*.ts        text eol=lf
+*.tsx       text eol=lf
+*.js        text eol=lf
+*.jsx       text eol=lf
+*.cjs       text eol=lf
+*.mjs       text eol=lf
+*.json      text eol=lf
+*.html      text eol=lf
+*.css       text eol=lf
+*.md        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.svg       text eol=lf
+
+# Shell / 配置类必须 LF (CRLF 会让脚本在 Linux CI 上直接报错)
+*.sh        text eol=lf
+*.env       text eol=lf
+.editorconfig text eol=lf
+.gitignore  text eol=lf
+.gitattributes text eol=lf
+.npmrc      text eol=lf
+Dockerfile  text eol=lf
+
+# Windows 专属脚本保留 CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+
+# 二进制资源
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.webp      binary
+*.avif      binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.otf       binary
+*.eot       binary
+*.mp4       binary
+*.webm      binary
+*.mov       binary
+*.zip       binary
+*.gz        binary
+*.tar       binary
+*.7z        binary
+*.pdf       binary
+
+# 锁文件标记为 generated,不计入 GitHub 语言统计 / diff 默认折叠
+pnpm-lock.yaml  -diff linguist-generated
+package-lock.json -diff linguist-generated
+yarn.lock       -diff linguist-generated
